@@ -1,10 +1,12 @@
 #include "obd2.h"
+#include <cmath>
 #include <cstdint>
 #include <iostream>
 #include <vector>
 
-// kPa to psi conversion
-const float convertKPaPsi = 0.145038;
+// Conversion constants
+constexpr float convertKPaPsi = 0.145038f;
+constexpr float convertKmhMph = 0.621371f;
 
 // Decode rpms
 float decodeRPM(uint8_t A, uint8_t B) { return ((A * 256) + B) / 4.0f; }
@@ -21,6 +23,9 @@ float calculateCoolantTemp(float temp) {
   return ((temp - 40.0f) * 1.8f) + 32.0f;
 }
 
+// Converts given kph to mph
+float decodeSpeed(uint8_t A) { return A * convertKmhMph; }
+
 // CAN ID: 7E8
 // Data:   04 41 0C 2E E0 00 00 00
 
@@ -29,24 +34,25 @@ float decodeECUResponse(const std::vector<uint8_t> &response) {
   // Check that the response contains at least a mode and a PID
   if (response.size() < 3) {
     std::cout << "Invalid response length\n";
-    return 0.0f;
+    return NAN;
   }
 
   // Check for positive Mode 01 response
   if (response[0] != 0x41) {
     std::cout << "Invalid response mode\n";
-    return 0.0f;
+    return NAN;
   }
 
   // Swtich statement for what the ecu returns
   uint8_t pid = response[1];
   uint8_t A = response[2];
-  uint8_t B = 0;
-  if (response.size() > 3) {
-    B = response[3];
-  }
 
   switch (pid) {
+  // Speed mph
+  case 0x0D: {
+    return decodeSpeed(A);
+  }
+
   // MAP Pressure
   case 0x0B: {
     return static_cast<float>(A);
@@ -59,6 +65,12 @@ float decodeECUResponse(const std::vector<uint8_t> &response) {
 
   // RPM
   case 0x0C: {
+    if (response.size() < 4) {
+      std::cout << "Missing RPM Data\n";
+      return NAN;
+    }
+
+    uint8_t B = response[3];
     return decodeRPM(A, B);
   }
 
@@ -69,7 +81,7 @@ float decodeECUResponse(const std::vector<uint8_t> &response) {
 
   // Unsupported PID
   default:
-    std::cout << "Invalid PID\n";
-    return 0.0f;
+    std::cout << "Unsupported PID\n";
+    return NAN;
   }
 }
