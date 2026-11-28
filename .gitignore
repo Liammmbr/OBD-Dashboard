@@ -1,6 +1,9 @@
 # Prerequisites
 *.d
 
+# pio folder
+.pio/
+
 # Compiled Object files
 *.slo
 *.lo
