@@ -1,5 +1,11 @@
 #pragma once
 
-void createDashboard();
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-void updateDashboard(float rpm, float speed, float boost, float coolant);
+void createDashboard(void);
+
+#ifdef __cplusplus
+}
+#endif
