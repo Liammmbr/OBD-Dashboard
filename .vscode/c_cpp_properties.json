@@ -8,7 +8,6 @@
         {
             "name": "PlatformIO",
             "includePath": [
-                "C:/Users/Liam/Documents/Coding/OBD-Dashboard/src",
                 "C:/Users/Liam/Documents/Coding/OBD-Dashboard/.pio/libdeps/esp32-s3-devkitc-1/lvgl",
                 "C:/Users/Liam/Documents/Coding/OBD-Dashboard/.pio/libdeps/esp32-s3-devkitc-1/lvgl/src",
                 "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32/libraries/SD/src",
@@ -16,6 +15,7 @@
                 "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src",
                 "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32/libraries/FS/src",
                 "C:/Users/Liam/Documents/Coding/OBD-Dashboard/include",
+                "C:/Users/Liam/Documents/Coding/OBD-Dashboard/src",
                 "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                 "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/qio_opi/include",
                 "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/include/newlib/platform_include",
@@ -453,7 +453,6 @@
             "browse": {
                 "limitSymbolsToIncludedHeaders": true,
                 "path": [
-                    "C:/Users/Liam/Documents/Coding/OBD-Dashboard/src",
                     "C:/Users/Liam/Documents/Coding/OBD-Dashboard/.pio/libdeps/esp32-s3-devkitc-1/lvgl",
                     "C:/Users/Liam/Documents/Coding/OBD-Dashboard/.pio/libdeps/esp32-s3-devkitc-1/lvgl/src",
                     "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32/libraries/SD/src",
@@ -461,6 +460,7 @@
                     "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32/libraries/LittleFS/src",
                     "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32/libraries/FS/src",
                     "C:/Users/Liam/Documents/Coding/OBD-Dashboard/include",
+                    "C:/Users/Liam/Documents/Coding/OBD-Dashboard/src",
                     "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                     "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/qio_opi/include",
                     "C:/Users/Liam/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/include/newlib/platform_include",
