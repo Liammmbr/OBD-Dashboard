@@ -2,17 +2,27 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Run Dashboard Simulator",
+            "label": "Build Simulator",
             "type": "shell",
-            "command": "cmake --build ../lv_port_pc_vscode/build; if ($LASTEXITCODE -eq 0) { ../lv_port_pc_vscode/bin/main.exe }",
+            "command": "cmake --build build",
             "options": {
-                "cwd": "${workspaceFolder}"
+                "cwd": "${workspaceFolder}/../lv_port_pc_vscode"
             },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Simulator",
+            "type": "shell",
+            "command": ".\\bin\\main.exe",
+            "options": {
+                "cwd": "${workspaceFolder}/../lv_port_pc_vscode"
+            },
+            "dependsOn": "Build Simulator",
+            "problemMatcher": [],
             "group": {
                 "kind": "build",
                 "isDefault": true
-            },
-            "problemMatcher": []
+            }
         }
     ]
 }
