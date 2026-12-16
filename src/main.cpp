@@ -27,7 +27,7 @@ void loop() {
       lastUpdate = millis();
 
       testBoost += 3;
-      updateDashboard(3000, testBoost, 0);
+      updateDashboard(3000, testBoost, 0, 0);
     }
 
     lv_timer_handler();

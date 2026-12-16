@@ -7,7 +7,8 @@ extern "C" {
 
 void createDashboard(void);
 
-void updateDashboard(float rpm, float boostPressure, float coolantTemp);
+void updateDashboard(float rpmValue, float boostPressureValue,
+                     float coolantTempValue, float speedValue);
 
 #ifdef __cplusplus
 }
